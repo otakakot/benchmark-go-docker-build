@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-FROM golang:1.26.5-alpine AS build
+FROM golang:1.27.3-alpine AS build
 
 WORKDIR /app
 
