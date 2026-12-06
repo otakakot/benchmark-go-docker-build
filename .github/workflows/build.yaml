@@ -131,10 +131,10 @@ jobs:
           path: |
             ${{ steps.go-cache.outputs.gocache }}
             ${{ steps.go-cache.outputs.gomodcache }}
-          key: go-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.mod', 'go.sum') }}
+          key: cache-from-go-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.mod', 'go.sum') }}
           restore-keys: |
-            go-${{ steps.setup-go.outputs.go-version }}-
-            go-
+            cache-from-go-${{ steps.setup-go.outputs.go-version }}-
+            cache-from-go-
 
       - name: Download Go modules
         run: go mod download -x
