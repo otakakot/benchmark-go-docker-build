@@ -3,3 +3,5 @@
 ```sh
 gh cache delete --all -R otakakot/benchmark-go-docker-build
 ```
+
+<!-- bench noop F-P1-2-20261206b -->
