@@ -1,0 +1,126 @@
+condition,label,run_id,attempt,event,head_branch,job,job_seconds,build_seconds,setup_buildx_seconds,cache_restore_seconds,cache_save_seconds,host_go_build_seconds,inject_seconds,post_inject_seconds,download_modules_seconds,restore_hit,gha_gomod_cached,gha_gobuild_cached,cached_steps,skipped_extraction,run_seconds,note
+C-pr-pre,C-pr-pre,47617448165,1,pull_request,bench/c-pr-1-20261206a,cache-dance,91.0,42.0,7.0,0.0,2.0,,2.0,27.0,,false,false,false,0,false,95.0,pre-fix cold PR #16
+C-pr-pre,C-pr-pre,47617448165,1,pull_request,bench/c-pr-1-20261206a,cache-from,64.0,15.0,5.0,1.0,0.0,32.0,,,1.0,false,false,false,0,false,95.0,pre-fix cold PR #16
+C-pr-pre,C-pr-pre,47617448165,1,pull_request,bench/c-pr-1-20261206a,build,53.0,37.0,7.0,,,,,,,,false,false,0,false,95.0,pre-fix cold PR #16
+C-pr-pre,C-pr-pre,47617448165,1,pull_request,bench/c-pr-1-20261206a,gha-cache,54.0,36.0,10.0,,,,,,,,false,false,0,false,95.0,pre-fix cold PR #16
+F-C-main,fixed workflow: cold main run after cache delete,47619352195,1,push,main,build,56.0,38.0,7.0,,,,,,,,false,false,0,false,93.0,final workflow, cold main (caches deleted)
+F-C-main,fixed workflow: cold main run after cache delete,47619352195,1,push,main,cache-dance,89.0,43.0,6.0,0.0,5.0,,2.0,22.0,,false,false,false,0,false,93.0,final workflow, cold main (caches deleted)
+F-C-main,fixed workflow: cold main run after cache delete,47619352195,1,push,main,copy-build,54.0,4.0,10.0,0.0,2.0,,,,1.0,false,false,false,0,false,93.0,final workflow, cold main (caches deleted)
+F-C-main,fixed workflow: cold main run after cache delete,47619352195,1,push,main,gha-cache,59.0,46.0,5.0,,,,,,,,false,false,0,false,93.0,final workflow, cold main (caches deleted)
+F-C-main,fixed workflow: cold main run after cache delete,47619352195,1,push,main,cache-from,63.0,19.0,6.0,1.0,3.0,22.0,,,1.0,false,false,false,0,false,93.0,final workflow, cold main (caches deleted)
+F-C-main-pre-copy,fixed workflow before copy job: cold main run,47617620464,1,push,main,gha-cache,63.0,48.0,6.0,,,,,,,,false,false,0,false,99.0,fixed workflow without copy job, cold caches
+F-C-main-pre-copy,fixed workflow before copy job: cold main run,47617620464,1,push,main,cache-from,67.0,13.0,9.0,1.0,4.0,24.0,,,1.0,false,false,false,0,false,99.0,fixed workflow without copy job, cold caches
+F-C-main-pre-copy,fixed workflow before copy job: cold main run,47617620464,1,push,main,cache-dance,95.0,44.0,7.0,0.0,4.0,,2.0,23.0,,false,false,false,0,false,99.0,fixed workflow without copy job, cold caches
+F-C-main-pre-copy,fixed workflow before copy job: cold main run,47617620464,1,push,main,build,57.0,43.0,5.0,,,,,,,,false,false,0,false,99.0,fixed workflow without copy job, cold caches
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621186444,1,pull_request,bench/f-c-pr-1-20261206c,gha-cache,72.0,50.0,9.0,,,,,,,,false,false,0,false,98.0,PR #27 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621186444,1,pull_request,bench/f-c-pr-1-20261206c,build,58.0,42.0,5.0,,,,,,,,false,false,0,false,98.0,PR #27 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621186444,1,pull_request,bench/f-c-pr-1-20261206c,cache-from,71.0,20.0,6.0,0.0,0.0,30.0,,,2.0,false,false,false,0,false,98.0,PR #27 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621186444,1,pull_request,bench/f-c-pr-1-20261206c,copy-build,44.0,5.0,6.0,0.0,0.0,,,,1.0,false,false,false,0,false,98.0,PR #27 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621186444,1,pull_request,bench/f-c-pr-1-20261206c,cache-dance,93.0,40.0,8.0,0.0,4.0,,2.0,25.0,,false,false,false,0,false,98.0,PR #27 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621341512,1,pull_request,bench/f-c-pr-2-20261206c,copy-build,56.0,4.0,11.0,0.0,0.0,,,,2.0,false,false,false,0,false,89.0,PR #28 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621341512,1,pull_request,bench/f-c-pr-2-20261206c,cache-from,60.0,12.0,10.0,0.0,0.0,24.0,,,1.0,false,false,false,0,false,89.0,PR #28 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621341512,1,pull_request,bench/f-c-pr-2-20261206c,build,56.0,42.0,5.0,,,,,,,,false,false,0,false,89.0,PR #28 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621341512,1,pull_request,bench/f-c-pr-2-20261206c,cache-dance,86.0,37.0,9.0,0.0,3.0,,2.0,24.0,,false,false,false,0,false,89.0,PR #28 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621341512,1,pull_request,bench/f-c-pr-2-20261206c,gha-cache,63.0,48.0,7.0,,,,,,,,false,false,0,false,89.0,PR #28 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621482942,1,pull_request,bench/f-c-pr-3-20261206c,gha-cache,62.0,45.0,7.0,,,,,,,,false,false,0,false,86.0,PR #29 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621482942,1,pull_request,bench/f-c-pr-3-20261206c,cache-dance,81.0,39.0,5.0,0.0,4.0,,2.0,19.0,,false,false,false,0,false,86.0,PR #29 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621482942,1,pull_request,bench/f-c-pr-3-20261206c,copy-build,49.0,5.0,7.0,0.0,0.0,,,,2.0,false,false,false,0,false,86.0,PR #29 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621482942,1,pull_request,bench/f-c-pr-3-20261206c,build,51.0,33.0,8.0,,,,,,,,false,false,0,false,86.0,PR #29 first run
+F-C-pr,fixed workflow: cold fresh PR after cache delete,47621482942,1,pull_request,bench/f-c-pr-3-20261206c,cache-from,69.0,15.0,8.0,0.0,0.0,32.0,,,2.0,false,false,false,0,false,86.0,PR #29 first run
+F-M-warm,fixed workflow: main steady state (warm),47619352195,2,push,main,cache-from,37.0,15.0,8.0,3.0,0.0,0.0,,,0.0,true,false,false,0,false,163.0,main rerun 1/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,2,push,main,build,54.0,37.0,7.0,,,,,,,,false,false,0,false,163.0,main rerun 1/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,2,push,main,copy-build,26.0,4.0,6.0,2.0,0.0,,,,0.0,true,false,false,0,false,163.0,main rerun 1/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,2,push,main,cache-dance,39.0,10.0,6.0,3.0,0.0,,8.0,1.0,,true,false,false,0,true,163.0,main rerun 1/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,2,push,main,gha-cache,25.0,10.0,5.0,,,,,,,,true,true,3,false,163.0,main rerun 1/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,3,push,main,cache-from,45.0,20.0,9.0,1.0,0.0,0.0,,,1.0,true,false,false,0,false,232.0,main rerun 2/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,3,push,main,copy-build,33.0,6.0,9.0,2.0,0.0,,,,1.0,true,false,false,0,false,232.0,main rerun 2/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,3,push,main,gha-cache,29.0,9.0,11.0,,,,,,,,true,true,4,false,232.0,main rerun 2/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,3,push,main,cache-dance,49.0,9.0,6.0,2.0,0.0,,13.0,0.0,,true,false,false,0,true,232.0,main rerun 2/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,3,push,main,build,57.0,40.0,7.0,,,,,,,,false,false,0,false,232.0,main rerun 2/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,4,push,main,cache-dance,35.0,8.0,5.0,3.0,0.0,,8.0,0.0,,true,false,false,0,true,312.0,main rerun 3/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,4,push,main,cache-from,46.0,19.0,9.0,3.0,0.0,0.0,,,0.0,true,false,false,0,false,312.0,main rerun 3/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,4,push,main,build,61.0,42.0,7.0,,,,,,,,false,false,0,false,312.0,main rerun 3/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,4,push,main,copy-build,33.0,5.0,12.0,2.0,0.0,,,,0.0,true,false,false,0,false,312.0,main rerun 3/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,4,push,main,gha-cache,19.0,6.0,8.0,,,,,,,,true,true,4,false,312.0,main rerun 3/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,5,push,main,cache-dance,47.0,10.0,7.0,2.0,0.0,,13.0,0.0,,true,false,false,0,true,383.0,main rerun 4/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,5,push,main,copy-build,32.0,7.0,12.0,3.0,0.0,,,,0.0,true,false,false,0,false,383.0,main rerun 4/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,5,push,main,cache-from,44.0,18.0,11.0,2.0,0.0,0.0,,,0.0,true,false,false,0,false,383.0,main rerun 4/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,5,push,main,gha-cache,25.0,7.0,11.0,,,,,,,,true,true,3,false,383.0,main rerun 4/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,5,push,main,build,58.0,42.0,7.0,,,,,,,,false,false,0,false,383.0,main rerun 4/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,6,push,main,cache-from,45.0,21.0,9.0,2.0,0.0,0.0,,,0.0,true,false,false,0,false,462.0,main rerun 5/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,6,push,main,build,62.0,44.0,7.0,,,,,,,,false,false,0,false,462.0,main rerun 5/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,6,push,main,gha-cache,16.0,5.0,4.0,,,,,,,,true,true,4,false,462.0,main rerun 5/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,6,push,main,copy-build,28.0,5.0,10.0,3.0,0.0,,,,0.0,true,false,false,0,false,462.0,main rerun 5/5
+F-M-warm,fixed workflow: main steady state (warm),47619352195,6,push,main,cache-dance,36.0,10.0,5.0,2.0,0.0,,9.0,0.0,,true,false,false,0,true,462.0,main rerun 5/5
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620018917,1,pull_request,bench/f-p1-1-20261206b,copy-build,20.0,4.0,5.0,2.0,0.0,,,,0.0,true,false,false,0,false,60.0,PR #17 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620018917,1,pull_request,bench/f-p1-1-20261206b,cache-dance,45.0,11.0,7.0,1.0,0.0,,14.0,1.0,,true,false,false,0,true,60.0,PR #17 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620018917,1,pull_request,bench/f-p1-1-20261206b,gha-cache,28.0,9.0,7.0,,,,,,,,true,true,4,false,60.0,PR #17 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620018917,1,pull_request,bench/f-p1-1-20261206b,cache-from,40.0,16.0,7.0,3.0,0.0,0.0,,,0.0,true,false,false,0,false,60.0,PR #17 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620018917,1,pull_request,bench/f-p1-1-20261206b,build,56.0,38.0,6.0,,,,,,,,false,false,0,false,60.0,PR #17 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620120502,1,pull_request,bench/f-p1-2-20261206b,build,61.0,43.0,6.0,,,,,,,,false,false,0,false,65.0,PR #18 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620120502,1,pull_request,bench/f-p1-2-20261206b,cache-from,40.0,17.0,6.0,4.0,0.0,0.0,,,0.0,true,false,false,0,false,65.0,PR #18 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620120502,1,pull_request,bench/f-p1-2-20261206b,copy-build,42.0,4.0,12.0,5.0,0.0,,,,0.0,true,false,false,0,false,65.0,PR #18 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620120502,1,pull_request,bench/f-p1-2-20261206b,gha-cache,17.0,5.0,6.0,,,,,,,,true,true,4,false,65.0,PR #18 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620120502,1,pull_request,bench/f-p1-2-20261206b,cache-dance,41.0,10.0,5.0,4.0,0.0,,8.0,0.0,,true,false,false,0,true,65.0,PR #18 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620229112,1,pull_request,bench/f-p1-3-20261206b,cache-dance,47.0,11.0,8.0,2.0,0.0,,14.0,0.0,,true,false,false,0,true,68.0,PR #19 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620229112,1,pull_request,bench/f-p1-3-20261206b,build,64.0,44.0,8.0,,,,,,,,false,false,0,false,68.0,PR #19 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620229112,1,pull_request,bench/f-p1-3-20261206b,cache-from,34.0,15.0,6.0,2.0,0.0,0.0,,,0.0,true,false,false,0,false,68.0,PR #19 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620229112,1,pull_request,bench/f-p1-3-20261206b,gha-cache,27.0,9.0,9.0,,,,,,,,true,true,3,false,68.0,PR #19 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620229112,1,pull_request,bench/f-p1-3-20261206b,copy-build,28.0,6.0,9.0,2.0,0.0,,,,0.0,true,false,false,0,false,68.0,PR #19 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620341848,1,pull_request,bench/f-p1-4-20261206b,build,56.0,41.0,6.0,,,,,,,,false,false,0,false,59.0,PR #20 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620341848,1,pull_request,bench/f-p1-4-20261206b,gha-cache,27.0,9.0,9.0,,,,,,,,true,true,4,false,59.0,PR #20 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620341848,1,pull_request,bench/f-p1-4-20261206b,cache-from,51.0,22.0,11.0,4.0,0.0,0.0,,,0.0,true,false,false,0,false,59.0,PR #20 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620341848,1,pull_request,bench/f-p1-4-20261206b,copy-build,28.0,5.0,12.0,2.0,0.0,,,,0.0,true,false,false,0,false,59.0,PR #20 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620341848,1,pull_request,bench/f-p1-4-20261206b,cache-dance,45.0,9.0,9.0,2.0,0.0,,13.0,0.0,,true,false,false,0,true,59.0,PR #20 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620438461,1,pull_request,bench/f-p1-5-20261206b,cache-dance,34.0,9.0,4.0,2.0,0.0,,8.0,0.0,,true,false,false,0,true,61.0,PR #21 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620438461,1,pull_request,bench/f-p1-5-20261206b,copy-build,38.0,5.0,9.0,4.0,0.0,,,,0.0,true,false,false,0,false,61.0,PR #21 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620438461,1,pull_request,bench/f-p1-5-20261206b,build,58.0,38.0,9.0,,,,,,,,false,false,0,false,61.0,PR #21 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620438461,1,pull_request,bench/f-p1-5-20261206b,gha-cache,20.0,6.0,6.0,,,,,,,,true,true,3,false,61.0,PR #21 first run
+F-P1,fixed workflow: fresh PR, no build-relevant change,47620438461,1,pull_request,bench/f-p1-5-20261206b,cache-from,44.0,16.0,9.0,4.0,0.0,0.0,,,0.0,true,false,false,0,false,61.0,PR #21 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620531697,1,pull_request,bench/f-p3-1-20261206b,copy-build,30.0,6.0,8.0,1.0,0.0,,,,0.0,true,false,false,0,false,79.0,PR #22 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620531697,1,pull_request,bench/f-p3-1-20261206b,build,55.0,38.0,7.0,,,,,,,,false,false,0,false,79.0,PR #22 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620531697,1,pull_request,bench/f-p3-1-20261206b,gha-cache,74.0,51.0,10.0,,,,,,,,false,false,1,false,79.0,PR #22 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620531697,1,pull_request,bench/f-p3-1-20261206b,cache-dance,42.0,9.0,6.0,2.0,0.0,,13.0,0.0,,true,false,false,0,true,79.0,PR #22 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620531697,1,pull_request,bench/f-p3-1-20261206b,cache-from,35.0,15.0,7.0,2.0,0.0,0.0,,,0.0,true,false,false,0,false,79.0,PR #22 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620649819,1,pull_request,bench/f-p3-2-20261206b,cache-from,43.0,19.0,10.0,2.0,0.0,0.0,,,0.0,true,false,false,0,false,62.0,PR #23 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620649819,1,pull_request,bench/f-p3-2-20261206b,build,59.0,41.0,7.0,,,,,,,,false,false,0,false,62.0,PR #23 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620649819,1,pull_request,bench/f-p3-2-20261206b,gha-cache,54.0,37.0,7.0,,,,,,,,true,false,2,false,62.0,PR #23 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620649819,1,pull_request,bench/f-p3-2-20261206b,copy-build,33.0,6.0,8.0,3.0,0.0,,,,0.0,true,false,false,0,false,62.0,PR #23 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620649819,1,pull_request,bench/f-p3-2-20261206b,cache-dance,41.0,9.0,6.0,3.0,0.0,,11.0,0.0,,true,false,false,0,true,62.0,PR #23 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620776543,1,pull_request,bench/f-p3-3-20261206b,copy-build,23.0,4.0,8.0,1.0,0.0,,,,0.0,true,false,false,0,false,64.0,PR #24 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620776543,1,pull_request,bench/f-p3-3-20261206b,gha-cache,52.0,32.0,9.0,,,,,,,,false,false,1,false,64.0,PR #24 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620776543,1,pull_request,bench/f-p3-3-20261206b,build,60.0,44.0,5.0,,,,,,,,false,false,0,false,64.0,PR #24 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620776543,1,pull_request,bench/f-p3-3-20261206b,cache-from,45.0,21.0,10.0,2.0,0.0,0.0,,,0.0,true,false,false,0,false,64.0,PR #24 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620776543,1,pull_request,bench/f-p3-3-20261206b,cache-dance,54.0,11.0,10.0,2.0,0.0,,14.0,0.0,,true,false,false,0,true,64.0,PR #24 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620896642,1,pull_request,bench/f-p3-4-20261206b,copy-build,34.0,6.0,9.0,2.0,0.0,,,,0.0,true,false,false,0,false,66.0,PR #25 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620896642,1,pull_request,bench/f-p3-4-20261206b,cache-dance,41.0,10.0,6.0,3.0,0.0,,9.0,0.0,,true,false,false,0,true,66.0,PR #25 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620896642,1,pull_request,bench/f-p3-4-20261206b,cache-from,47.0,19.0,9.0,2.0,0.0,0.0,,,0.0,true,false,false,0,false,66.0,PR #25 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620896642,1,pull_request,bench/f-p3-4-20261206b,build,51.0,32.0,7.0,,,,,,,,false,false,0,false,66.0,PR #25 first run
+F-P3,fixed workflow: fresh PR, main.go change,47620896642,1,pull_request,bench/f-p3-4-20261206b,gha-cache,62.0,40.0,10.0,,,,,,,,false,false,1,false,66.0,PR #25 first run
+F-P3,fixed workflow: fresh PR, main.go change,47621018821,1,pull_request,bench/f-p3-5-20261206b,gha-cache,69.0,47.0,9.0,,,,,,,,true,false,2,false,72.0,PR #26 first run
+F-P3,fixed workflow: fresh PR, main.go change,47621018821,1,pull_request,bench/f-p3-5-20261206b,cache-from,52.0,21.0,13.0,3.0,0.0,0.0,,,0.0,true,false,false,0,false,72.0,PR #26 first run
+F-P3,fixed workflow: fresh PR, main.go change,47621018821,1,pull_request,bench/f-p3-5-20261206b,copy-build,33.0,6.0,13.0,2.0,0.0,,,,0.0,true,false,false,0,false,72.0,PR #26 first run
+F-P3,fixed workflow: fresh PR, main.go change,47621018821,1,pull_request,bench/f-p3-5-20261206b,cache-dance,37.0,6.0,11.0,1.0,0.0,,7.0,0.0,,true,false,false,0,true,72.0,PR #26 first run
+F-P3,fixed workflow: fresh PR, main.go change,47621018821,1,pull_request,bench/f-p3-5-20261206b,build,60.0,43.0,5.0,,,,,,,,false,false,0,false,72.0,PR #26 first run
+F-warmup,fixed workflow with copy: warm-up run,47617860704,1,push,main,cache-dance,39.0,7.0,6.0,2.0,0.0,,12.0,0.0,,true,true,true,3,true,126.0,final workflow (split restore/save), warm-up
+F-warmup,fixed workflow with copy: warm-up run,47617860704,1,push,main,cache-from,73.0,18.0,8.0,1.0,4.0,26.0,,,2.0,false,false,false,0,false,126.0,final workflow (split restore/save), warm-up
+F-warmup,fixed workflow with copy: warm-up run,47617860704,1,push,main,gha-cache,15.0,5.0,4.0,,,,,,,,true,true,3,false,126.0,final workflow (split restore/save), warm-up
+F-warmup,fixed workflow with copy: warm-up run,47617860704,1,push,main,build,60.0,42.0,8.0,,,,,,,,false,false,0,false,126.0,final workflow (split restore/save), warm-up
+F-warmup,fixed workflow with copy: warm-up run,47617860704,1,push,main,copy-build,28.0,5.0,9.0,2.0,0.0,,,,0.0,true,false,false,0,false,126.0,final workflow (split restore/save), warm-up
+F-warmup-2,fixed workflow with copy: second warm-up run,47618022886,1,push,main,cache-from,43.0,19.0,10.0,2.0,0.0,0.0,,,0.0,true,false,false,0,false,63.0,final workflow, fully warm
+F-warmup-2,fixed workflow with copy: second warm-up run,47618022886,1,push,main,cache-dance,34.0,8.0,5.0,4.0,0.0,,7.0,0.0,,true,true,true,3,true,63.0,final workflow, fully warm
+F-warmup-2,fixed workflow with copy: second warm-up run,47618022886,1,push,main,build,54.0,29.0,9.0,,,,,,,,false,false,0,false,63.0,final workflow, fully warm
+F-warmup-2,fixed workflow with copy: second warm-up run,47618022886,1,push,main,gha-cache,19.0,5.0,7.0,,,,,,,,true,true,4,false,63.0,final workflow, fully warm
+F-warmup-2,fixed workflow with copy: second warm-up run,47618022886,1,push,main,copy-build,33.0,6.0,11.0,2.0,0.0,,,,0.0,true,false,false,0,false,63.0,final workflow, fully warm
+M-initial,initial main run (cold-ish),47615977311,1,push,main,cache-from,72.0,19.0,7.0,0.0,4.0,29.0,,,1.0,false,false,false,0,false,101.0,initial main run attempt 1
+M-initial,initial main run (cold-ish),47615977311,1,push,main,cache-dance,98.0,50.0,9.0,0.0,4.0,,2.0,20.0,,false,false,false,0,false,101.0,initial main run attempt 1
+M-initial,initial main run (cold-ish),47615977311,1,push,main,gha-cache,71.0,48.0,10.0,,,,,,,,false,false,0,false,101.0,initial main run attempt 1
+M-initial,initial main run (cold-ish),47615977311,1,push,main,build,59.0,40.0,10.0,,,,,,,,false,false,0,false,101.0,initial main run attempt 1
+P0,pre-check fresh PR (no build-relevant change),47616893699,1,pull_request,bench/p0-1-20261206a,gha-cache,52.0,30.0,11.0,,,,,,,,false,false,1,false,76.0,PR #15 first run
+P0,pre-check fresh PR (no build-relevant change),47616893699,1,pull_request,bench/p0-1-20261206a,build,44.0,26.0,8.0,,,,,,,,false,false,0,false,76.0,PR #15 first run
+P0,pre-check fresh PR (no build-relevant change),47616893699,1,pull_request,bench/p0-1-20261206a,cache-from,73.0,15.0,8.0,0.0,0.0,36.0,,,1.0,false,false,false,0,false,76.0,PR #15 first run
+P0,pre-check fresh PR (no build-relevant change),47616893699,1,pull_request,bench/p0-1-20261206a,cache-dance,68.0,27.0,8.0,3.0,0.0,,14.0,0.0,,true,true,false,3,true,76.0,PR #15 first run
+P0-warm,pre-check same PR rerun,47616893699,2,pull_request,bench/p0-1-20261206a,build,56.0,38.0,9.0,,,,,,,,false,false,0,false,245.0,rerun 1/1
+P0-warm,pre-check same PR rerun,47616893699,2,pull_request,bench/p0-1-20261206a,cache-from,52.0,12.0,6.0,1.0,0.0,23.0,,,1.0,false,false,false,0,false,245.0,rerun 1/1
+P0-warm,pre-check same PR rerun,47616893699,2,pull_request,bench/p0-1-20261206a,cache-dance,47.0,11.0,7.0,3.0,0.0,,13.0,0.0,,true,true,true,4,true,245.0,rerun 1/1
+P0-warm,pre-check same PR rerun,47616893699,2,pull_request,bench/p0-1-20261206a,gha-cache,48.0,30.0,8.0,,,,,,,,false,false,1,false,245.0,rerun 1/1

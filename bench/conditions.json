@@ -1,0 +1,84 @@
+{
+  "M-initial": {
+    "label": "initial main run before fixes (cold-ish)",
+    "kind": "main"
+  },
+  "P0": {
+    "label": "pre-fix fresh PR (no build-relevant change)",
+    "mutation": "noop",
+    "kind": "pr"
+  },
+  "P0-warm": {
+    "label": "pre-fix same PR rerun",
+    "mutation": "noop",
+    "kind": "pr-rerun"
+  },
+  "C-pr-pre": {
+    "label": "pre-fix cold fresh PR after cache delete",
+    "mutation": "noop",
+    "kind": "pr"
+  },
+  "F-C-main-pre-copy": {
+    "label": "fixed workflow before copy job: cold main run",
+    "kind": "main"
+  },
+  "F-warmup": {
+    "label": "fixed workflow with copy: warm-up run",
+    "kind": "main"
+  },
+  "F-warmup-2": {
+    "label": "fixed workflow with copy: second warm-up run",
+    "kind": "main"
+  },
+  "F-warmup-3": {
+    "label": "final workflow (cache-dance isolated): warm-up run",
+    "kind": "main"
+  },
+  "F-C-main": {
+    "label": "fixed workflow: cold main run after cache delete",
+    "kind": "main"
+  },
+  "F-C-main-2": {
+    "label": "fixed workflow: main repopulate after cold PRs",
+    "kind": "main"
+  },
+  "F-M-warm": {
+    "label": "fixed workflow: main steady state (warm)",
+    "kind": "main"
+  },
+  "F-C-pr": {
+    "label": "fixed workflow: cold fresh PR after cache delete",
+    "mutation": "noop",
+    "kind": "pr"
+  },
+  "F-P1": {
+    "label": "fixed workflow: fresh PR, no build-relevant change",
+    "mutation": "noop",
+    "kind": "pr"
+  },
+  "F-P2": {
+    "label": "fixed workflow: same PR rerun (warm)",
+    "mutation": "noop",
+    "kind": "pr-rerun"
+  },
+  "F-P3": {
+    "label": "fixed workflow: fresh PR, main.go change",
+    "mutation": "source",
+    "kind": "pr"
+  },
+  "F-P4": {
+    "label": "fixed workflow: same PR rerun (warm)",
+    "mutation": "source",
+    "kind": "pr-rerun"
+  },
+  "F-P5": {
+    "label": "fixed workflow: fresh PR, go.mod change",
+    "mutation": "gomod",
+    "kind": "pr"
+  },
+  "F-P6": {
+    "label": "fixed workflow: fresh PR, Dockerfile change",
+    "mutation": "dockerfile",
+    "kind": "pr"
+  }
+}

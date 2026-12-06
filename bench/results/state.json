@@ -1,0 +1,110 @@
+{
+  "20261206b": [
+    {
+      "condition": "F-P1",
+      "index": 1,
+      "branch": "bench/f-p1-1-20261206b",
+      "pr": 17,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/17",
+      "run_id": 47620018917
+    },
+    {
+      "condition": "F-P1",
+      "index": 2,
+      "branch": "bench/f-p1-2-20261206b",
+      "pr": 18,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/18",
+      "run_id": 47620120502
+    },
+    {
+      "condition": "F-P1",
+      "index": 3,
+      "branch": "bench/f-p1-3-20261206b",
+      "pr": 19,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/19",
+      "run_id": 47620229112
+    },
+    {
+      "condition": "F-P1",
+      "index": 4,
+      "branch": "bench/f-p1-4-20261206b",
+      "pr": 20,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/20",
+      "run_id": 47620341848
+    },
+    {
+      "condition": "F-P1",
+      "index": 5,
+      "branch": "bench/f-p1-5-20261206b",
+      "pr": 21,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/21",
+      "run_id": 47620438461
+    },
+    {
+      "condition": "F-P3",
+      "index": 1,
+      "branch": "bench/f-p3-1-20261206b",
+      "pr": 22,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/22",
+      "run_id": 47620531697
+    },
+    {
+      "condition": "F-P3",
+      "index": 2,
+      "branch": "bench/f-p3-2-20261206b",
+      "pr": 23,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/23",
+      "run_id": 47620649819
+    },
+    {
+      "condition": "F-P3",
+      "index": 3,
+      "branch": "bench/f-p3-3-20261206b",
+      "pr": 24,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/24",
+      "run_id": 47620776543
+    },
+    {
+      "condition": "F-P3",
+      "index": 4,
+      "branch": "bench/f-p3-4-20261206b",
+      "pr": 25,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/25",
+      "run_id": 47620896642
+    },
+    {
+      "condition": "F-P3",
+      "index": 5,
+      "branch": "bench/f-p3-5-20261206b",
+      "pr": 26,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/26",
+      "run_id": 47621018821
+    }
+  ],
+  "20261206c": [
+    {
+      "condition": "F-C-pr",
+      "index": 1,
+      "branch": "bench/f-c-pr-1-20261206c",
+      "pr": 27,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/27",
+      "run_id": 47621186444
+    },
+    {
+      "condition": "F-C-pr",
+      "index": 2,
+      "branch": "bench/f-c-pr-2-20261206c",
+      "pr": 28,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/28",
+      "run_id": 47621341512
+    },
+    {
+      "condition": "F-C-pr",
+      "index": 3,
+      "branch": "bench/f-c-pr-3-20261206c",
+      "pr": 29,
+      "url": "https://github.com/otakakot/benchmark-go-docker-build/pull/29",
+      "run_id": 47621482942
+    }
+  ]
+}

@@ -1,0 +1,791 @@
+{
+  "condition": "P0",
+  "label": "pre-check fresh PR (no build-relevant change)",
+  "note": "PR #15 first run",
+  "repo": "otakakot/benchmark-go-docker-build",
+  "run_id": 47616893699,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "head_branch": "bench/p0-1-20261206a",
+  "head_sha": "4146e4667223f8a5f41eaa0d6c83151ed752607c",
+  "created_at": "2026-12-06T06:14:10Z",
+  "run_started_at": "2026-12-06T06:14:10Z",
+  "updated_at": "2026-12-06T06:15:26Z",
+  "run_seconds": 76.0,
+  "run_exec_seconds": 76.0,
+  "conclusion": "success",
+  "url": "https://github.com/otakakot/benchmark-go-docker-build/actions/runs/47616893699",
+  "log_file": "results/logs/47616893699-a1.log.gz",
+  "jobs": [
+    {
+      "name": "gha-cache",
+      "conclusion": "success",
+      "started_at": "2026-12-06T06:14:13Z",
+      "completed_at": "2026-12-06T06:15:05Z",
+      "seconds": 52.0,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 2,
+          "name": "Checkout",
+          "conclusion": "success",
+          "seconds": 5.0
+        },
+        {
+          "number": 3,
+          "name": "Set up Docker Buildx",
+          "conclusion": "success",
+          "seconds": 11.0
+        },
+        {
+          "number": 4,
+          "name": "Build Docker image",
+          "conclusion": "success",
+          "seconds": 30.0
+        },
+        {
+          "number": 6,
+          "name": "Post Build Docker image",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 7,
+          "name": "Post Set up Docker Buildx",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 8,
+          "name": "Post Checkout",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 9,
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ],
+      "build_seconds": 30.0,
+      "post_build_seconds": 1.0,
+      "setup_buildx_seconds": 11.0,
+      "setup_go_seconds": null,
+      "checkout_seconds": 5.0,
+      "cache_restore_seconds": null,
+      "cache_save_seconds": null,
+      "host_go_build_seconds": null,
+      "host_go_build_conclusion": null,
+      "inject_seconds": null,
+      "post_inject_seconds": null,
+      "download_modules_seconds": null,
+      "restore_hit": null,
+      "restore_events": [],
+      "cache_save_events": [],
+      "skipped_extraction": false,
+      "gha_import": true,
+      "gha_export": true,
+      "buildkit": {
+        "1": {
+          "desc": "[internal] load build definition from Dockerfile",
+          "done": 0.0
+        },
+        "0": {},
+        "2": {
+          "desc": "[auth] docker/dockerfile:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "3": {
+          "done": 0.3
+        },
+        "4": {
+          "done": 0.3
+        },
+        "5": {
+          "desc": "[auth] docker/buildkit-syft-scanner:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "6": {
+          "done": 0.3
+        },
+        "7": {
+          "desc": "[auth] library/golang:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "8": {
+          "desc": "[internal] load metadata for docker.io/library/golang:1.27.4-alpine",
+          "done": 0.3
+        },
+        "9": {
+          "desc": "[internal] load metadata for cgr.dev/chainguard/static:latest@sha256:399c8cb4858f05aaa33f43f02a2e75f28d40f016c0f86e5ba6075769e3303791",
+          "done": 0.3
+        },
+        "10": {
+          "desc": "transferring context: 191B done",
+          "kind": "context",
+          "done": 0.0
+        },
+        "11": {
+          "desc": "transferring context: 12.68kB done",
+          "done": 0.0,
+          "kind": "context"
+        },
+        "12": {
+          "desc": "[build 1/4] FROM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280",
+          "done": 0.0
+        },
+        "13": {
+          "desc": "[stage-1 1/2] FROM cgr.dev/chainguard/static:latest@sha256:399c8cb4858f05aaa33f43f02a2e75f28d40f016c0f86e5ba6075769e3303791",
+          "done": 0.0
+        },
+        "14": {
+          "done": 1.0
+        },
+        "15": {
+          "kind": "gha-import",
+          "desc": "importing cache manifest from gha:5783888352012422854",
+          "done": 0.1
+        },
+        "16": {
+          "desc": "[build 2/4] WORKDIR /app",
+          "cached": true
+        },
+        "17": {
+          "desc": "[build 3/4] RUN --mount=type=cache,id=gomodcache,target=/go/pkg/mod/,sharing=locked     --mount=type=bind,source=go.sum,target=go.sum     --mount=type=bind,source=go.mod,target=go.mod     go mod download -x",
+          "done": 3.4
+        },
+        "18": {
+          "desc": "[build 4/4] RUN --mount=type=cache,id=gomodcache,target=/go/pkg/mod/,sharing=locked     --mount=type=cache,id=gocache,target=/root/.cache/go-build,sharing=locked     --mount=type=bind,target=.     CGO_ENABLED=0 go build -ldflags=\"-s\" -trimpath -o /bin/server .",
+          "done": 22.3
+        },
+        "19": {
+          "desc": "[stage-1 2/2] COPY --from=build /bin/server /bin/",
+          "done": 0.3
+        },
+        "20": {
+          "desc": "[linux/amd64] generating sbom using docker.io/docker/buildkit-syft-scanner:stable-1",
+          "done": 0.8
+        },
+        "21": {
+          "kind": "gha-export",
+          "desc": "exporting to GitHub Actions Cache",
+          "done": 1.3
+        },
+        "22": {
+          "done": 0.0
+        }
+      },
+      "buildkit_flags": {
+        "cached_steps": 1,
+        "gomod_cached": false,
+        "gobuild_cached": false
+      },
+      "context": [
+        "#10 transferring context: 191B done",
+        "#11 transferring context: 12.68kB done"
+      ]
+    },
+    {
+      "name": "build",
+      "conclusion": "success",
+      "started_at": "2026-12-06T06:14:13Z",
+      "completed_at": "2026-12-06T06:14:57Z",
+      "seconds": 44.0,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 2,
+          "name": "Checkout",
+          "conclusion": "success",
+          "seconds": 3.0
+        },
+        {
+          "number": 3,
+          "name": "Set up Docker Buildx",
+          "conclusion": "success",
+          "seconds": 8.0
+        },
+        {
+          "number": 4,
+          "name": "Build Docker image",
+          "conclusion": "success",
+          "seconds": 26.0
+        },
+        {
+          "number": 6,
+          "name": "Post Build Docker image",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 7,
+          "name": "Post Set up Docker Buildx",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 8,
+          "name": "Post Checkout",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 9,
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ],
+      "build_seconds": 26.0,
+      "post_build_seconds": 2.0,
+      "setup_buildx_seconds": 8.0,
+      "setup_go_seconds": null,
+      "checkout_seconds": 3.0,
+      "cache_restore_seconds": null,
+      "cache_save_seconds": null,
+      "host_go_build_seconds": null,
+      "host_go_build_conclusion": null,
+      "inject_seconds": null,
+      "post_inject_seconds": null,
+      "download_modules_seconds": null,
+      "restore_hit": null,
+      "restore_events": [],
+      "cache_save_events": [],
+      "skipped_extraction": false,
+      "gha_import": false,
+      "gha_export": false,
+      "buildkit": {
+        "1": {
+          "desc": "[internal] load build definition from Dockerfile",
+          "done": 0.0
+        },
+        "0": {},
+        "2": {
+          "desc": "[auth] docker/dockerfile:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "3": {
+          "done": 0.3
+        },
+        "4": {
+          "done": 0.3
+        },
+        "5": {
+          "desc": "[auth] docker/buildkit-syft-scanner:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "6": {
+          "done": 0.2
+        },
+        "7": {
+          "desc": "[auth] library/golang:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "8": {
+          "desc": "[internal] load metadata for docker.io/library/golang:1.27.4-alpine",
+          "done": 0.3
+        },
+        "9": {
+          "desc": "[internal] load metadata for cgr.dev/chainguard/static:latest@sha256:399c8cb4858f05aaa33f43f02a2e75f28d40f016c0f86e5ba6075769e3303791",
+          "done": 0.6
+        },
+        "10": {
+          "desc": "transferring context: 191B done",
+          "kind": "context",
+          "done": 0.0
+        },
+        "11": {
+          "desc": "transferring context: 12.68kB done",
+          "kind": "context",
+          "done": 0.0
+        },
+        "12": {
+          "desc": "[build 1/4] FROM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280",
+          "done": 2.2
+        },
+        "13": {
+          "desc": "[stage-1 1/2] FROM cgr.dev/chainguard/static:latest@sha256:399c8cb4858f05aaa33f43f02a2e75f28d40f016c0f86e5ba6075769e3303791",
+          "done": 0.2
+        },
+        "14": {
+          "done": 1.0
+        },
+        "15": {
+          "desc": "[build 2/4] WORKDIR /app",
+          "done": 0.4
+        },
+        "16": {
+          "desc": "[build 3/4] RUN --mount=type=cache,id=gomodcache,target=/go/pkg/mod/,sharing=locked     --mount=type=bind,source=go.sum,target=go.sum     --mount=type=bind,source=go.mod,target=go.mod     go mod download -x",
+          "done": 1.2
+        },
+        "17": {
+          "desc": "[build 4/4] RUN --mount=type=cache,id=gomodcache,target=/go/pkg/mod/,sharing=locked     --mount=type=cache,id=gocache,target=/root/.cache/go-build,sharing=locked     --mount=type=bind,target=.     CGO_ENABLED=0 go build -ldflags=\"-s\" -trimpath -o /bin/server .",
+          "done": 19.9
+        },
+        "18": {
+          "desc": "[stage-1 2/2] COPY --from=build /bin/server /bin/",
+          "done": 0.0
+        },
+        "19": {
+          "desc": "[linux/amd64] generating sbom using docker.io/docker/buildkit-syft-scanner:stable-1",
+          "done": 0.7
+        },
+        "20": {
+          "done": 0.0
+        }
+      },
+      "buildkit_flags": {
+        "cached_steps": 0,
+        "gomod_cached": false,
+        "gobuild_cached": false
+      },
+      "context": [
+        "#10 transferring context: 191B done",
+        "#11 transferring context: 12.68kB done"
+      ]
+    },
+    {
+      "name": "cache-from",
+      "conclusion": "success",
+      "started_at": "2026-12-06T06:14:13Z",
+      "completed_at": "2026-12-06T06:15:26Z",
+      "seconds": 73.0,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 2,
+          "name": "Checkout",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 3,
+          "name": "Set up Go",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 4,
+          "name": "Resolve Go cache paths",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 5,
+          "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 6,
+          "name": "Download Go modules",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 7,
+          "name": "Warm Go build cache for linux/amd64",
+          "conclusion": "success",
+          "seconds": 36.0
+        },
+        {
+          "number": 8,
+          "name": "Set up Docker Buildx",
+          "conclusion": "success",
+          "seconds": 8.0
+        },
+        {
+          "number": 9,
+          "name": "Build Docker image",
+          "conclusion": "success",
+          "seconds": 15.0
+        },
+        {
+          "number": 10,
+          "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+          "conclusion": "skipped",
+          "seconds": 0.0
+        },
+        {
+          "number": 17,
+          "name": "Post Build Docker image",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 18,
+          "name": "Post Set up Docker Buildx",
+          "conclusion": "success",
+          "seconds": 4.0
+        },
+        {
+          "number": 19,
+          "name": "Post Set up Go",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 20,
+          "name": "Post Checkout",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 21,
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ],
+      "build_seconds": 15.0,
+      "post_build_seconds": 2.0,
+      "setup_buildx_seconds": 8.0,
+      "setup_go_seconds": 1.0,
+      "checkout_seconds": 1.0,
+      "cache_restore_seconds": 0.0,
+      "cache_save_seconds": 0.0,
+      "host_go_build_seconds": 36.0,
+      "host_go_build_conclusion": "success",
+      "inject_seconds": null,
+      "post_inject_seconds": null,
+      "download_modules_seconds": 1.0,
+      "restore_hit": false,
+      "restore_events": [
+        {
+          "type": "restore-miss",
+          "keys": "go-1.27.4-9e0359e43d97d9a18fecd1b06024c39fced118014d8416062eb82cd8605ad87b, go-1.27.4-, go-"
+        }
+      ],
+      "cache_save_events": [],
+      "skipped_extraction": false,
+      "gha_import": false,
+      "gha_export": false,
+      "buildkit": {
+        "1": {
+          "desc": "[internal] load build definition from Dockerfile",
+          "done": 0.0
+        },
+        "0": {},
+        "2": {
+          "desc": "[auth] docker/dockerfile:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "3": {
+          "done": 0.4
+        },
+        "4": {
+          "done": 0.2
+        },
+        "5": {
+          "desc": "[auth] docker/buildkit-syft-scanner:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "6": {
+          "done": 0.3
+        },
+        "7": {
+          "desc": "[context gomodcache] load .dockerignore",
+          "done": 0.0
+        },
+        "8": {
+          "desc": "[context gocache] load .dockerignore",
+          "done": 0.0
+        },
+        "9": {
+          "desc": "[auth] library/golang:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "10": {
+          "desc": "[internal] load metadata for docker.io/library/golang:1.27.4-alpine",
+          "done": 0.2
+        },
+        "11": {
+          "desc": "[internal] load metadata for cgr.dev/chainguard/static:latest@sha256:399c8cb4858f05aaa33f43f02a2e75f28d40f016c0f86e5ba6075769e3303791",
+          "done": 0.4
+        },
+        "12": {
+          "desc": "transferring context: 191B done",
+          "kind": "context",
+          "done": 0.0
+        },
+        "13": {
+          "desc": "transferring context: 12.68kB 0.0s done",
+          "kind": "context",
+          "done": 0.1
+        },
+        "14": {
+          "desc": "[build 1/4] FROM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280",
+          "done": 5.9
+        },
+        "15": {
+          "desc": "[stage-1 1/2] FROM cgr.dev/chainguard/static:latest@sha256:399c8cb4858f05aaa33f43f02a2e75f28d40f016c0f86e5ba6075769e3303791",
+          "done": 0.6
+        },
+        "16": {
+          "done": 2.0
+        },
+        "17": {
+          "desc": "[context gocache] load from client",
+          "done": 2.9
+        },
+        "18": {
+          "desc": "[context gomodcache] load from client",
+          "done": 3.9
+        },
+        "19": {
+          "desc": "[build 2/4] WORKDIR /app",
+          "done": 1.5
+        },
+        "20": {
+          "desc": "[build 3/4] RUN --mount=from=gomodcache,target=/gomodcache     --mount=type=cache,id=fromgomodcache,target=/go/pkg/mod/,sharing=locked     --mount=type=bind,source=go.sum,target=go.sum     --mount=type=bind,source=go.mod,target=go.mod     cp -R /gomodcache/. /go/pkg/mod/ &&     go mod download -x",
+          "done": 0.9
+        },
+        "21": {
+          "desc": "[build 4/4] RUN --mount=from=gomodcache,target=/gomodcache     --mount=from=gocache,target=/gocache     --mount=type=cache,id=fromgomodcache,target=/go/pkg/mod/,sharing=locked     --mount=type=cache,id=fromgocache,target=/root/.cache/go-build,sharing=locked     --mount=type=bind,target=.     cp -R /gomodcache/. /go/pkg/mod/ &&     cp -R /gocache/. /root/.cache/go-build/ &&     CGO_ENABLED=0 go build -ldflags=\"-s\" -trimpath -o /bin/server .",
+          "done": 3.2
+        },
+        "22": {
+          "desc": "[stage-1 2/2] COPY --from=build /bin/server /bin/",
+          "done": 0.0
+        },
+        "23": {
+          "desc": "[linux/amd64] generating sbom using docker.io/docker/buildkit-syft-scanner:stable-1",
+          "done": 1.2
+        },
+        "24": {
+          "done": 0.0
+        }
+      },
+      "buildkit_flags": {
+        "cached_steps": 0,
+        "gomod_cached": false,
+        "gobuild_cached": false
+      },
+      "context": [
+        "#12 transferring context: 191B done",
+        "#13 transferring context: 12.68kB 0.0s done"
+      ]
+    },
+    {
+      "name": "cache-dance",
+      "conclusion": "success",
+      "started_at": "2026-12-06T06:14:14Z",
+      "completed_at": "2026-12-06T06:15:22Z",
+      "seconds": 68.0,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 2,
+          "name": "Checkout",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 3,
+          "name": "Set up Docker Buildx",
+          "conclusion": "success",
+          "seconds": 8.0
+        },
+        {
+          "number": 4,
+          "name": "Cache Docker cache mounts",
+          "conclusion": "success",
+          "seconds": 3.0
+        },
+        {
+          "number": 5,
+          "name": "Inject Docker cache mounts",
+          "conclusion": "success",
+          "seconds": 14.0
+        },
+        {
+          "number": 6,
+          "name": "Build Docker image",
+          "conclusion": "success",
+          "seconds": 27.0
+        },
+        {
+          "number": 8,
+          "name": "Post Build Docker image",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 9,
+          "name": "Post Inject Docker cache mounts",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 10,
+          "name": "Post Cache Docker cache mounts",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Post Set up Docker Buildx",
+          "conclusion": "success",
+          "seconds": 7.0
+        },
+        {
+          "number": 12,
+          "name": "Post Checkout",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ],
+      "build_seconds": 27.0,
+      "post_build_seconds": 2.0,
+      "setup_buildx_seconds": 8.0,
+      "setup_go_seconds": null,
+      "checkout_seconds": 2.0,
+      "cache_restore_seconds": 3.0,
+      "cache_save_seconds": 0.0,
+      "host_go_build_seconds": null,
+      "host_go_build_conclusion": null,
+      "inject_seconds": 14.0,
+      "post_inject_seconds": 0.0,
+      "download_modules_seconds": null,
+      "restore_hit": true,
+      "restore_events": [
+        {
+          "type": "restore-hit",
+          "key": "docker-bd8f75aceac5dd60a19f634595dafe2b15e068fe47af0e257690871ff9eecff7"
+        }
+      ],
+      "cache_save_events": [],
+      "skipped_extraction": true,
+      "gha_import": true,
+      "gha_export": true,
+      "buildkit": {
+        "1": {
+          "desc": "[internal] load build definition from Dockerfile",
+          "done": 0.0
+        },
+        "0": {},
+        "2": {
+          "done": 0.9
+        },
+        "3": {
+          "desc": "[auth] docker/dockerfile:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "4": {
+          "done": 0.5
+        },
+        "5": {
+          "desc": "[auth] docker/buildkit-syft-scanner:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "6": {
+          "done": 0.9
+        },
+        "7": {
+          "desc": "[auth] library/golang:pull token for registry-1.docker.io",
+          "done": 0.0
+        },
+        "8": {
+          "desc": "[internal] load metadata for cgr.dev/chainguard/static:latest@sha256:399c8cb4858f05aaa33f43f02a2e75f28d40f016c0f86e5ba6075769e3303791",
+          "done": 1.1
+        },
+        "9": {
+          "desc": "[internal] load metadata for docker.io/library/golang:1.27.4-alpine",
+          "done": 0.9
+        },
+        "10": {
+          "desc": "transferring context: 191B done",
+          "kind": "context",
+          "done": 0.0
+        },
+        "11": {
+          "kind": "gha-import",
+          "desc": "importing cache manifest from gha:12719838292295318658",
+          "done": 0.5
+        },
+        "12": {
+          "desc": "transferring context: 149.71MB 1.8s done",
+          "done": 1.9,
+          "kind": "context"
+        },
+        "13": {
+          "desc": "[build 1/4] FROM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280",
+          "done": 0.0
+        },
+        "14": {
+          "desc": "[stage-1 1/2] FROM cgr.dev/chainguard/static:latest@sha256:399c8cb4858f05aaa33f43f02a2e75f28d40f016c0f86e5ba6075769e3303791",
+          "done": 0.0
+        },
+        "15": {
+          "done": 1.6
+        },
+        "16": {
+          "desc": "[build 2/4] WORKDIR /app",
+          "cached": true
+        },
+        "17": {
+          "desc": "[build 3/4] RUN --mount=type=cache,id=gomodcache,target=/go/pkg/mod/,sharing=locked     --mount=type=bind,source=go.sum,target=go.sum     --mount=type=bind,source=go.mod,target=go.mod     go mod download -x",
+          "cached": true,
+          "done": 8.5
+        },
+        "18": {
+          "desc": "[build 4/4] RUN --mount=type=cache,id=gomodcache,target=/go/pkg/mod/,sharing=locked     --mount=type=cache,id=gocache,target=/root/.cache/go-build,sharing=locked     --mount=type=bind,target=.     CGO_ENABLED=0 go build -ldflags=\"-s\" -trimpath -o /bin/server .",
+          "done": 4.4
+        },
+        "19": {
+          "desc": "[stage-1 2/2] COPY --from=build /bin/server /bin/",
+          "cached": true,
+          "done": 1.4
+        },
+        "20": {
+          "desc": "[linux/amd64] generating sbom using docker.io/docker/buildkit-syft-scanner:stable-1",
+          "done": 1.0
+        },
+        "21": {
+          "kind": "gha-export",
+          "desc": "exporting to GitHub Actions Cache",
+          "done": 4.2
+        },
+        "22": {
+          "done": 0.0
+        }
+      },
+      "buildkit_flags": {
+        "cached_steps": 3,
+        "gomod_cached": true,
+        "gobuild_cached": false
+      },
+      "context": [
+        "#10 transferring context: 191B done",
+        "#12 transferring context: 149.71MB 1.8s done"
+      ]
+    }
+  ]
+}
