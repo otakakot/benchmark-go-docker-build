@@ -56,8 +56,8 @@ jobs:
           push: false
           sbom: true
           provenance: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=gha-cache
+          cache-to: type=gha,mode=max,scope=gha-cache
 
   cache-dance:
     runs-on: ubuntu-latest
@@ -78,8 +78,8 @@ jobs:
         id: cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: cache-mount
-          key: docker-${{ hashFiles('go.mod', 'docker/build/Dockerfile') }}
+          path: .cache/cache-mount
+          key: docker-${{ hashFiles('go.mod', 'go.sum', 'docker/build/Dockerfile') }}
           restore-keys: |
             docker-
 
@@ -87,7 +87,7 @@ jobs:
         uses: reproducible-containers/buildkit-cache-dance@2925f5cfd92896e0f5a155899ff2ed2922b575c6 # v3.4.0
         with:
           builder: ${{ steps.setup-buildx.outputs.name }}
-          cache-dir: cache-mount
+          cache-dir: .cache/cache-mount
           dockerfile: docker/build/Dockerfile
           skip-extraction: ${{ steps.cache.outputs.cache-hit }}
 
@@ -99,8 +99,8 @@ jobs:
           push: false
           sbom: true
           provenance: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=cache-dance
+          cache-to: type=gha,mode=max,scope=cache-dance
 
   cache-from:
     runs-on: ubuntu-latest
@@ -131,7 +131,7 @@ jobs:
           path: |
             ${{ steps.go-cache.outputs.gocache }}
             ${{ steps.go-cache.outputs.gomodcache }}
-          key: go-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.mod') }}
+          key: go-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.mod', 'go.sum') }}
           restore-keys: |
             go-${{ steps.setup-go.outputs.go-version }}-
             go-
@@ -162,6 +162,6 @@ jobs:
         if: success() && github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
         with:
           path: |
-            ${{ steps.go-cache.outputs.gomodcache }}
             ${{ steps.go-cache.outputs.gocache }}
+            ${{ steps.go-cache.outputs.gomodcache }}
           key: ${{ steps.cache.outputs.cache-primary-key }}
