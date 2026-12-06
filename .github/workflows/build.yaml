@@ -63,7 +63,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -76,7 +75,7 @@ jobs:
 
       - name: Cache Docker cache mounts
         id: cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/cache-mount
           key: docker-${{ hashFiles('go.mod', 'go.sum', 'docker/build/Dockerfile') }}
@@ -89,7 +88,7 @@ jobs:
           builder: ${{ steps.setup-buildx.outputs.name }}
           cache-dir: .cache/cache-mount
           dockerfile: docker/build/Dockerfile
-          skip-extraction: ${{ steps.cache.outputs.cache-hit }}
+          skip-extraction: ${{ steps.cache.outputs.cache-hit || github.ref != 'refs/heads/main' }}
 
       - name: Build Docker image
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
@@ -99,8 +98,12 @@ jobs:
           push: false
           sbom: true
           provenance: true
-          cache-from: type=gha,scope=cache-dance
-          cache-to: type=gha,mode=max,scope=cache-dance
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: success() && github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: .cache/cache-mount
+          key: ${{ steps.cache.outputs.cache-primary-key }}
 
   cache-from:
     runs-on: ubuntu-latest
