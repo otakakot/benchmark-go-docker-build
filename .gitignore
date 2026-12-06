@@ -12,3 +12,7 @@ server
 # Go caches passed to docker/cache as additional build contexts
 /.cache/*/*
 !/.cache/*/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
