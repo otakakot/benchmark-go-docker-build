@@ -2,6 +2,9 @@
 .git
 .gitignore
 
+# Go caches (passed separately as additional build contexts)
+.cache/
+
 # GitHub Actions
 .github/
 

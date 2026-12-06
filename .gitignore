@@ -9,5 +9,6 @@
 
 server
 
-# ko (make ko / make ko-watch)
-ko.stamp
+# Go caches passed to docker/cache as additional build contexts
+/.cache/*/*
+!/.cache/*/.gitkeep

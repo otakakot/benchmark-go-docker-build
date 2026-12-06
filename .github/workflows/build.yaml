@@ -11,61 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  copy-build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          persist-credentials: false
-
-      - name: Set up Go
-        id: setup-go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-        with:
-          go-version-file: go.mod
-          cache: false
-
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        id: cache
-        with:
-          path: |
-            ~/.cache/go-build
-            ~/go/pkg/mod
-          key: go-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.mod') }}
-          restore-keys: |
-            go-${{ steps.setup-go.outputs.go-version }}-
-            go-
-
-      - name: Download Go modules
-        run: go mod download -x
-
-      - name: Build Go binary on host
-        run: CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s" -trimpath -o server .
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4.2.0
-
-      - name: Build Docker image
-        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
-        with:
-          context: .
-          file: docker/copy/Dockerfile
-          push: false
-          sbom: true
-          provenance: true
-
-      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: success() && github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
-        with:
-          path: |
-            ~/.cache/go-build
-            ~/go/pkg/mod
-          key: ${{ steps.cache.outputs.cache-primary-key }}
-
-  multistage-build:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -83,12 +29,12 @@ jobs:
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
         with:
           context: .
-          file: docker/multistage/Dockerfile
+          file: docker/build/Dockerfile
           push: false
           sbom: true
           provenance: true
 
-  multistage-build-cache:
+  gha-cache:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -106,14 +52,14 @@ jobs:
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
         with:
           context: .
-          file: docker/multistage/Dockerfile
+          file: docker/build/Dockerfile
           push: false
           sbom: true
           provenance: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  multistage-build-cache-dance:
+  cache-dance:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -123,13 +69,6 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
-
-      - name: Set up Go
-        id: setup-go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-        with:
-          go-version-file: go.mod
-          cache: false
 
       - name: Set up Docker Buildx
         id: setup-buildx
@@ -140,9 +79,8 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: cache-mount
-          key: docker-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.mod') }}
+          key: docker-${{ hashFiles('go.mod', 'docker/build/Dockerfile') }}
           restore-keys: |
-            docker-${{ steps.setup-go.outputs.go-version }}-
             docker-
 
       - name: Inject Docker cache mounts
@@ -150,26 +88,24 @@ jobs:
         with:
           builder: ${{ steps.setup-buildx.outputs.name }}
           cache-dir: cache-mount
-          dockerfile: docker/multistage/Dockerfile
+          dockerfile: docker/build/Dockerfile
           skip-extraction: ${{ steps.cache.outputs.cache-hit }}
 
       - name: Build Docker image
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
         with:
           context: .
-          file: docker/multistage/Dockerfile
+          file: docker/build/Dockerfile
           push: false
           sbom: true
           provenance: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  ko-build:
+  cache-from:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    env:
-      KOCACHE: ~/.cache/ko
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -183,29 +119,49 @@ jobs:
           go-version-file: go.mod
           cache: false
 
+      - name: Resolve Go cache paths
+        id: go-cache
+        run: |
+          echo "gomodcache=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
+          echo "gocache=$(go env GOCACHE)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache
         with:
           path: |
-            ~/.cache/ko
-            ~/.cache/go-build
-            ~/go/pkg/mod
-          key: ko-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.mod') }}
+            ${{ steps.go-cache.outputs.gocache }}
+            ${{ steps.go-cache.outputs.gomodcache }}
+          key: go-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.mod') }}
           restore-keys: |
-            ko-${{ steps.setup-go.outputs.go-version }}-
-            ko-
+            go-${{ steps.setup-go.outputs.go-version }}-
+            go-
 
-      - name: Set up ko
-        uses: ko-build/setup-ko@61b4d1d396f5b2e7d6bb6fefdce3dc38d1a13445 # v0.10
+      - name: Download Go modules
+        run: go mod download -x
 
-      - name: Build with ko
-        run: ko build --push=false --preserve-import-paths .
+      - name: Warm Go build cache for linux/amd64
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s" -trimpath -o /dev/null .
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4.2.0
+
+      - name: Build Docker image
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
+        with:
+          context: .
+          file: docker/cache/Dockerfile
+          build-contexts: |
+            gomodcache=${{ steps.go-cache.outputs.gomodcache }}
+            gocache=${{ steps.go-cache.outputs.gocache }}
+          push: false
+          sbom: true
+          provenance: true
 
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: success() && github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
         with:
           path: |
-            ~/.cache/ko
-            ~/.cache/go-build
-            ~/go/pkg/mod
+            ${{ steps.go-cache.outputs.gomodcache }}
+            ${{ steps.go-cache.outputs.gocache }}
           key: ${{ steps.cache.outputs.cache-primary-key }}

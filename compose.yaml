@@ -1,9 +1,9 @@
 services:
-  multistage:
-    container_name: multistage
+  build:
+    container_name: build
     build:
       context: .
-      dockerfile: docker/multistage/Dockerfile
+      dockerfile: docker/build/Dockerfile
     ports:
       - "8181:8080"
     environment:
@@ -14,40 +14,14 @@ services:
           path: go.mod
         - action: rebuild
           path: main.go
-  copy:
-    container_name: copy
+  cache:
+    container_name: cache
     build:
       context: .
-      dockerfile: docker/copy/Dockerfile
-    ports:
-      - "8080:8080"
-    environment:
-      - GIN_MODE=debug
-    develop:
-      watch:
-        - action: rebuild
-          path: ./server
-  copy-build:
-    container_name: copy-build
-    build:
-      context: .
-      dockerfile: docker/copy/Dockerfile.dev
-    volumes:
-      - .:/app
-    develop:
-      watch:
-        - action: rebuild
-          path: go.mod
-        - action: rebuild
-          path: go.sum
-        - action: rebuild
-          path: main.go
-  ko:
-    container_name: ko
-    build:
-      context: .
-      dockerfile_inline: |
-        FROM ko.local/ko:latest
+      dockerfile: docker/cache/Dockerfile
+      additional_contexts:
+        gomodcache: ./.cache/gomodcache
+        gocache: ./.cache/gocache
     ports:
       - "8282:8080"
     environment:
@@ -55,31 +29,6 @@ services:
     develop:
       watch:
         - action: rebuild
-          path: ko.stamp
-  ko-build:
-    container_name: ko-build
-    image: ghcr.io/ko-build/ko:latest
-    working_dir: /app
-    environment:
-      - KO_DOCKER_REPO=ko.local/ko
-    volumes:
-      - .:/app
-      - ${DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
-      - ko-mod-cache:/go/pkg/mod
-      - ko-build-cache:/root/.cache/go-build
-    entrypoint:
-      - sh
-      - -c
-    command:
-      - ko build --bare --tags latest --platform linux/$$(go env GOARCH) . && touch ko.stamp
-    develop:
-      watch:
-        - action: restart
           path: go.mod
-        - action: restart
-          path: go.sum
-        - action: restart
+        - action: rebuild
           path: main.go
-volumes:
-  ko-mod-cache:
-  ko-build-cache:
